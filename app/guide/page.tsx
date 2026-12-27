@@ -41,8 +41,12 @@ const IDEAS: [string, IconName, Tint][] = [
   ["I'm meeting a friend for coffee near Independence Square", "people", "indigo"],
 ];
 
-/** For people far from Colombo, who can't walk to Independence Square. */
-const ELSEWHERE: (typeof IDEAS)[number] = ["Find me something to see nearby", "camera", "teal"];
+/** For people far from Colombo: something near them first, and the city's name where it matters. */
+const ELSEWHERE: typeof IDEAS = [
+  ["Find me something to see nearby", "camera", "teal"],
+  ...IDEAS.slice(1, 4),
+  ["I'm meeting a friend for coffee near Independence Square, Colombo", "people", "indigo"],
+];
 const PEEK = 500;
 // The conversation stays while you look at the trip and come back.
 let saved: { engine: Awaited<ReturnType<typeof startEngine>> | null; messages: Message[] } = {
@@ -72,7 +76,7 @@ const listener = () =>
 export default function Guide() {
   const router = useRouter(),
     place = useArea(),
-    ideas = place.area?.how === "away" ? [ELSEWHERE, ...IDEAS.slice(1)] : IDEAS;
+    ideas = place.area?.how === "away" ? ELSEWHERE : IDEAS;
   const [ready, setReady] = useState<"loading" | "setup" | "chat">("loading");
   const [messages, setMessages] = useState<Message[]>(saved.messages);
   const [text, setText] = useState("");

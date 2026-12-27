@@ -42,8 +42,8 @@ export async function findPlaces(text: string, near?: Near): Promise<Place[]> {
     );
   const query = new URLSearchParams({ api_key: key, text, size: "6" });
   const inColombo = /\b(colombo|sri lanka)\b/i.test(text),
-    lat = !inColombo && near ? String(near.lat) : process.env.FOCUS_LAT,
-    lon = !inColombo && near ? String(near.lon) : process.env.FOCUS_LON;
+    lat = !inColombo && near ? String(near.lat) : process.env.FOCUS_LAT || "6.9271",
+    lon = !inColombo && near ? String(near.lon) : process.env.FOCUS_LON || "79.8612";
   if (lat && lon) {
     query.set("focus.point.lat", lat);
     query.set("focus.point.lon", lon);
