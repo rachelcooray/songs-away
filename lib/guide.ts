@@ -300,11 +300,14 @@ export function guideActions(hooks: GuideHooks) {
             name: getPrefs().name.trim() || "A friend",
             area: { label: short(area.label), lat: area.lat, lon: area.lon },
           });
-          setMeet({ ...made, spot: from });
+          // Colombo can be tried from anywhere, so someone far away starts from a spot in the city.
+          const spot = nearColombo(area) && !nearColombo(from) ? COLOMBO : from;
+          setMeet({ ...made, spot });
           hooks.invite(`/talk/${made.id}`);
           return {
             ok: true,
-            next: `The invite is ready on screen. When the friend opens it, the two agents agree on a place around ${short(area.label)}.`,
+            moved: spot !== from,
+            next: `The invite is ready on screen. When the friend opens it, the two agents agree on a place around ${short(area.label)}.${spot !== from ? ` They are far from there, so their walk starts at ${short(spot.label)} instead. Tell them.` : ""}`,
           };
         }
         const { typical } = await music(1200),
@@ -425,11 +428,12 @@ export async function answerWithoutAI(
           ? `Number ${ask.number} is now “${r.changed}”.`
           : `Here are ${n(r.songs)}, picked again.`;
       }
-      case "meet":
-        await run("start_meet", ask);
-        return ask.around
-          ? `Your invite is ready. When your friend opens it, your agents will find a place in the middle, around ${ask.around}.`
-          : "Your invite is ready. Open it to send the link.";
+      case "meet": {
+        const r = await run("start_meet", ask);
+        if (!ask.around) return "Your invite is ready. Open it to send the link.";
+        const there = r.moved ? ` You're far from there, so you'll start at ${short(COLOMBO.label)}.` : "";
+        return `Your invite is ready. When your friend opens it, your agents will find a place in the middle, around ${ask.around}.${there}`;
+      }
       case "distance": {
         const r = await post<{ from: string; to: string; songs: number; minutes: number }>("/api/distance", {
           from: ask.from,

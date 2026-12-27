@@ -13,8 +13,11 @@ export const whereAmI = () =>
     );
   });
 
-/** Everyone who doesn't share a location starts here. */
-export const COLOMBO: Place = { label: "Galle Face Green, Colombo", lat: 6.9241, lon: 79.8447 };
+/** Everyone who doesn't share a location starts here, a short walk from Independence Square and the demo café. */
+export const COLOMBO: Place = { label: "Nelum Pokuna Theatre, Colombo", lat: 6.9108, lon: 79.86313 };
+
+/** Where a friend can start when they try an invite from far away, a short walk on the other side. */
+export const FRIEND: Place = { label: "BMICH, Colombo", lat: 6.90181, lon: 79.87271 };
 
 /** "here": near Colombo. "away": somewhere else in the world. "colombo": we don't know, so we show Colombo. */
 export type Area = { at: Place; how: "here" | "away" | "colombo" };

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import PlaceInput from "./PlaceInput";
 import { getPrefs, setPrefs } from "@/lib/client";
-import { whereAmI } from "@/lib/place";
+import { FRIEND, nearColombo, whereAmI } from "@/lib/place";
 import { songsFor } from "@/lib/songs";
 import type { Place } from "@/lib/types";
 
@@ -11,11 +11,14 @@ export default function MeetForm({
   button,
   busyText,
   note,
+  colombo,
   onReady,
 }: {
   button: string;
   busyText: string;
   note: string;
+  /** The meeting is in Colombo, which anyone can try from far away. */
+  colombo?: boolean;
   onReady: (me: { name: string; spot: Place; song: number }) => Promise<void>;
 }) {
   const [name, setName] = useState("");
@@ -31,6 +34,13 @@ export default function MeetForm({
     setError("");
     try {
       const at = typing ? spot : await whereAmI();
+      if (colombo && !typing && !(at && nearColombo(at))) {
+        setSpot(FRIEND);
+        setTyping(true);
+        throw new Error(
+          `${at ? "You're not in Colombo" : "We couldn't get your location"}, so you can try it from BMICH. Change it, or tap the button again.`,
+        );
+      }
       if (!at) {
         setTyping(true);
         throw new Error(

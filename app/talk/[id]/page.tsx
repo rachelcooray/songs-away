@@ -22,9 +22,13 @@ export default function TalkPage() {
   const router = useRouter(),
     { id } = useParams<{ id: string }>();
   const [mine, setMine] = useState<MyTalk | null | undefined>(undefined);
-  const [invite, setInvite] = useState<{ from: string; kind: string; area: string; full: boolean } | null>(
-    null,
-  );
+  const [invite, setInvite] = useState<{
+    from: string;
+    kind: string;
+    area: string;
+    full: boolean;
+    colombo?: boolean;
+  } | null>(null);
   const [talk, setTalk] = useState<Talk | null>(null);
   const [gone, setGone] = useState("");
   const [error, setError] = useState("");
@@ -176,7 +180,8 @@ export default function TalkPage() {
         <MeetForm
           button="Let Our Agents Agree"
           busyText="Waking your agent…"
-          note={`Your agent tells ${invite.from}'s which places are close enough. It never says where you are.`}
+          colombo={invite.colombo}
+          note="Your agent only says which places are close enough. It never says where you are."
           onReady={async (me) => {
             const { key } = await post<{ key: string }>("/api/talk", { action: "join", id, name: me.name });
             const next = { id, key, spot: me.spot };

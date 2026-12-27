@@ -71,7 +71,13 @@ export const POST = handler("talk", 240, async (body) => {
     talk = await find<Talk>(id);
   if (!talk?.log) throw over();
   if (body.action === "invite")
-    return { from: talk.people[0].name, kind: talk.kind, area: talk.area, full: talk.people.length > 1 };
+    return {
+      from: talk.people[0].name,
+      kind: talk.kind,
+      area: talk.area,
+      full: talk.people.length > 1,
+      colombo: metresBetween(talk.places[0], CAFE_PLACE) < 25_000,
+    };
   if (body.action === "join") {
     const name = firstName(body.name),
       key = secret();
