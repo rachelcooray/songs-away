@@ -27,6 +27,10 @@ const config: NextConfig = {
       })),
     ];
   },
+  // The filming page needs the café running on the same computer, so it isn't part of the hosted app.
+  async redirects() {
+    return process.env.VERCEL ? [{ source: "/demo/:path*", destination: "/", permanent: false }] : [];
+  },
   // Other agent websites read these files from their own pages, so they must be open to everyone.
   async headers() {
     const open = [{ key: "Access-Control-Allow-Origin", value: "*" }];
