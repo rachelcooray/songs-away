@@ -1,0 +1,82 @@
+{
+  "brand": "Songs Away",
+  "networks": [
+    {
+      "name": "songs_away",
+      "front_man": "guide",
+      "hocon": "./songs_away.network.json",
+      "description": "Find a place in the middle for you and a friend, plan the walk with music that ends as you arrive, and have a coffee ready when you get there.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Take me to Independence Square",
+        "Find me a coffee shop 10 minutes away",
+        "I want a 20-minute walk that ends back here",
+        "How long is the walk from Galle Face Green to the Lotus Tower?",
+        "Have a flat white ready for me at Tinleaf Café",
+        "Book me a taxi to the airport"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": ["http://127.0.0.1:3100"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls Tinleaf Café after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "songs_away",
+    "front_man": "guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0071e3"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "songs_away",
+        "front_man": "guide",
+        "aliases": ["songs_away", "guide"],
+        "url": "songs_away"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_trip",
+      "find_place",
+      "places_nearby",
+      "plan_trip",
+      "plan_loop",
+      "choose_artists",
+      "change_songs",
+      "start_meet",
+      "travel_time",
+      "order_ahead",
+      "time_left"
+    ]
+  }
+}

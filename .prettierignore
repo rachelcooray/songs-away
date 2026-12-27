@@ -1,0 +1,7 @@
+.next
+data
+public/runtime
+cafe/site/runtime
+public/maplibre
+*.network.json
+package-lock.json

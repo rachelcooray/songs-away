@@ -1,0 +1,15 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tinleaf_cafe",
+      "front_man": "barista",
+      "aliases": ["tinleaf_cafe", "barista"],
+      "url": "tinleaf_cafe"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

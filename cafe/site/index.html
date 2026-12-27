@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tinleaf Café</title>
+    <meta name="description" content="A demo café that has your coffee ready as you walk in." />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="cafe.css" />
+    <link rel="agent-manifest" href="agent-manifest.json" />
+    <script type="module" src="cafe.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="name" href="./"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M27 5C14 4 5 9 5 19c0 3 1 5 2 6 2-7 7-12 13-14-6 4-10 9-11 16 11 2 18-7 18-22Z" /></svg
+        >Tinleaf Café</a
+      >
+      <nav aria-label="Main">
+        <a href="#drinks">Menu</a><a href="#visit">Visit</a><a href="#assistant">Ask the Barista</a>
+      </nav>
+    </header>
+    <main>
+      <section id="ticket" class="ticket" aria-label="Your order" hidden>
+        <div class="t-body">
+          <p class="t-top"><span id="t-number"></span><span id="t-drink"></span></p>
+          <p id="t-songs" class="t-away"><b id="t-count"></b> <span id="t-unit"></span></p>
+          <p class="t-state" id="t-state" role="status"></p>
+          <p id="t-text"></p>
+          <button type="button" class="quiet" id="t-done">Clear order</button>
+        </div>
+        <img
+          id="t-glass"
+          class="t-glass"
+          src="photos/pour-00.webp"
+          width="480"
+          height="480"
+          alt="An empty glass on the counter"
+        />
+      </section>
+      <section class="hero">
+        <img
+          src="photos/flat-white.webp"
+          width="1400"
+          height="540"
+          alt="A flat white in a glass on a wooden counter"
+        />
+        <div>
+          <h1>Your coffee, ready as you walk in</h1>
+          <p>Independence Square, Colombo</p>
+        </div>
+      </section>
+      <section id="drinks">
+        <h2>Menu</h2>
+        <ul id="menu" class="menu"></ul>
+      </section>
+      <section id="visit" class="visit">
+        <div>
+          <h2>Visit</h2>
+          <p>Independence Square, Colombo 7</p>
+          <dl>
+            <dt>Monday to Friday</dt>
+            <dd>7 am to 8 pm</dd>
+            <dt>Weekends</dt>
+            <dd>8 am to 9 pm</dd>
+          </dl>
+        </div>
+        <form id="count">
+          <h2>How long is your walk?</h2>
+          <label for="from">Coming from</label>
+          <div class="line">
+            <input
+              id="from"
+              required
+              minlength="2"
+              maxlength="80"
+              value="Galle Face Green, Colombo"
+              autocomplete="off"
+            /><button id="count-go">Check</button>
+          </div>
+          <p id="answer" class="answer" role="status"></p>
+        </form>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the barista</h2>
+        <p class="small">
+          The barista runs in your browser on your own AI key. Your messages go to the AI you choose.
+        </p>
+        <p id="assistant-status" class="small" role="status">Connecting…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Tinleaf Café is a demo made for Songs Away. It isn't a real café, so the orders, prices and opening
+      hours aren't real.
+    </footer>
+    <dialog id="order" aria-labelledby="order-title">
+      <h2 id="order-title"></h2>
+      <p class="price" id="order-price"></p>
+      <p id="order-how"></p>
+      <div class="pair">
+        <button type="button" class="quiet" id="order-no">Cancel</button
+        ><button type="button" id="order-yes">Place demo order</button>
+      </div>
+    </dialog>
+    <dialog id="card" aria-labelledby="card-title">
+      <h2 id="card-title">Ask Songs Away?</h2>
+      <p>This is all it gets:</p>
+      <blockquote id="card-text"></blockquote>
+      <div class="pair">
+        <button type="button" class="quiet" id="card-no">Don't ask</button
+        ><button type="button" id="card-yes">Ask</button>
+      </div>
+    </dialog>
+  </body>
+</html>

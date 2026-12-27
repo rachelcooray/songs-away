@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Songs Away demo</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/demo/demo.css" />
+    <script type="module" src="/demo/demo.js"></script>
+  </head>
+  <body>
+    <div id="stage" data-show="solo">
+      <figure class="device phone-device" id="rachel">
+        <figcaption><img src="/demo/rachel.svg" alt="" />Rachel</figcaption>
+      </figure>
+      <figure class="device phone-device" id="maya">
+        <figcaption><img src="/demo/maya.svg" alt="" />Maya</figcaption>
+      </figure>
+      <figure class="device" id="cafe">
+        <div class="window">
+          <div class="top"><i></i><i></i><i></i><span>127.0.0.1:3100</span></div>
+          <div class="screen"><iframe title="The café's website"></iframe></div>
+          <i class="tap"></i>
+        </div>
+        <figcaption>
+          <span class="leaf"
+            ><svg viewBox="0 0 32 32">
+              <path
+                d="M27 5C14 4 5 9 5 19c0 3 1 5 2 6 2-7 7-12 13-14-6 4-10 9-11 16 11 2 18-7 18-22Z"
+              /></svg></span
+          >Tinleaf Café
+        </figcaption>
+      </figure>
+      <div id="ring"></div>
+      <div id="callout">
+        <h2></h2>
+        <p></p>
+      </div>
+      <div id="end">
+        <img src="/logo/songs-away-512.png" alt="" />
+        <h1>Songs Away</h1>
+        <p>Meet in the middle, with music all the way.</p>
+        <small id="credits"></small>
+      </div>
+    </div>
+    <template id="phone"
+      ><div class="phone">
+        <div class="status">
+          <b class="time">9:41</b
+          ><span class="signs"
+            ><svg viewBox="0 0 18 12">
+              <rect x="0" y="8" width="3" height="4" rx="1" />
+              <rect x="5" y="5.500" width="3" height="6.500" rx="1" />
+              <rect x="10" y="3" width="3" height="9" rx="1" />
+              <rect x="15" y="0" width="3" height="12" rx="1" /></svg
+            ><svg viewBox="0 0 27 12">
+              <rect
+                x=".5"
+                y=".5"
+                width="22"
+                height="11"
+                rx="3.500"
+                fill="none"
+                stroke="currentColor"
+                opacity=".4"
+              />
+              <rect x="2" y="2" width="19" height="8" rx="2" />
+              <rect x="24" y="4" width="1.500" height="4" rx=".75" opacity=".5" /></svg
+          ></span>
+        </div>
+        <div class="screen">
+          <iframe allow="autoplay"></iframe>
+          <div class="lock"><b>9:41</b></div>
+          <div class="texts">
+            <header><img alt="" /><b></b></header>
+            <ol></ol>
+            <p>Message</p>
+          </div>
+        </div>
+        <div class="bar"><span>localhost</span></div>
+        <div class="note-in" role="alert" hidden>
+          <i></i><span><b></b><small></small></span><time>now</time>
+        </div>
+        <i class="tap"></i>
+      </div>
+      <span class="fast" hidden>Sped up</span></template
+    >
+    <div id="controls">
+      <p id="message" role="status">Getting ready…</p>
+      <video id="film" controls hidden></video>
+      <div>
+        <button type="button" id="play" disabled>Rehearse</button
+        ><button type="button" id="record" disabled>Record</button
+        ><button type="button" id="speak" hidden>Add My Voice</button>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "songs_away",
+      "front_man": "guide",
+      "aliases": ["songs_away", "guide"],
+      "url": "songs_away"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

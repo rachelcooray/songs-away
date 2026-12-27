@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "companion"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,71 @@
+input[type="range"] {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  accent-color: var(--accent);
+}
+.four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.drop-pin {
+  cursor: grab;
+  display: flex;
+  align-items: center;
+}
+.drop-pin i {
+  width: 0;
+  height: 0;
+  margin-left: 12px;
+  border: 7px solid transparent;
+  border-right: 9px solid #db2777;
+  border-left: 0;
+}
+.drop-pin b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 32px;
+  border-radius: 6px;
+  background: #db2777;
+  color: #fff;
+  font: 700 15px/1 var(--font);
+}
+.drop-pin.landed b {
+  background: #1f1f1f;
+}
+.drop-pin.landed i {
+  border-right-color: #1f1f1f;
+}
+.you-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+.you-dot i {
+  width: 22px;
+  height: 22px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #1f1f1f;
+  box-shadow: 0 0 0 1.5px #1f1f1f;
+}
+.layers {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+}
+.layers div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.layers i {
+  height: 8px;
+  min-width: 2px;
+  border-radius: 2px;
+}

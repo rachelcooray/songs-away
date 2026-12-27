@@ -1,0 +1,63 @@
+{
+  "brand": "Songs Away Companion",
+  "networks": [
+    {
+      "name": "companion",
+      "front_man": "companion",
+      "hocon": "./companion.network.json",
+      "description": "Agrees on a place to meet with a friend's companion, without either one saying where their person is.",
+      "tags": ["agentified-website"],
+      "sample_queries": ["Agree on a place with your friend's agent", "Which places are close to me?"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Talks only to the friend you invited, through Songs Away."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "companion",
+    "front_man": "companion",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0071e3"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "companion",
+        "front_man": "companion",
+        "aliases": ["companion"],
+        "url": "companion"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["my_walks", "ask_friend", "propose_place", "answer_friend", "reply_friend"]
+  }
+}

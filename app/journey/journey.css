@@ -1,0 +1,79 @@
+.journey {
+  height: 100dvh;
+  min-height: 620px;
+  display: grid;
+  grid-template-rows: auto minmax(160px, 1fr) auto;
+}
+.journey .turn {
+  border-radius: 0;
+  padding: 16px 24px;
+}
+.journey .turn strong {
+  font-size: 24px;
+}
+.journey .map {
+  height: 100%;
+}
+.player {
+  padding: 14px 24px 20px;
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.player input[type="range"] {
+  height: 28px;
+  padding: 0;
+  border: 0;
+  accent-color: var(--ink);
+}
+.player-song {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+.player-song .song-title {
+  font-size: 19px;
+}
+.swatch {
+  height: 40px;
+  border-radius: 3px;
+}
+.player-row,
+.away {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.away strong {
+  font-size: 20px;
+}
+.controls {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.controls button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.controls svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+.controls .big {
+  width: 58px;
+  height: 58px;
+  background: var(--ink);
+  color: #fff;
+}
