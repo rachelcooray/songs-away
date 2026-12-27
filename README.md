@@ -80,7 +80,7 @@ Songs Away and the café need two different https addresses.
 
 1. Create a [Supabase](https://supabase.com) project and run `database/setup.sql` in its SQL editor.
 2. Set `ORS_API_KEY`, `SUPABASE_URL` and `SUPABASE_SECRET_KEY` where you host the app.
-3. Point the two sites at each other: `node scripts/set-sites.mjs https://your-app https://your-cafe`
+3. Put the two addresses in the build commands in `vercel.json` and `cafe/site/vercel.json`. Each build then runs `scripts/set-sites.mjs`, which points the sites at each other. Your own copy keeps using this computer.
 
 Apple Music works only when the app runs on your own Mac. Everywhere else it plays the built-in songs or your own files.
 

@@ -1,12 +1,26 @@
 {
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "cd ../.. && node scripts/set-sites.mjs https://songs-away.vercel.app https://tinleaf-cafe.vercel.app",
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/:file(agent-manifest|tinleaf_cafe\\.network|links|agent-mcp).json",
-      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     },
     {
       "source": "/.well-known/:file*",
-      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     },
     {
       "source": "/runtime/sandbox-worker.js",

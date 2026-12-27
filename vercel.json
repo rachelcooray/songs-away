@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node scripts/set-sites.mjs https://songs-away.vercel.app https://tinleaf-cafe.vercel.app && next build",
+  "regions": ["dub1"]
+}
