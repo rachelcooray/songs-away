@@ -1,0 +1,39 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  # The Open Agentic Web Challenge's own checker, on the live sites.
+  # It skips its one real AI request, which needs an Otari key.
+  live-sites:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ["https://songs-away.vercel.app/guide", "https://tinleaf-cafe.vercel.app/"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node conformance/check_site.mjs "${{ matrix.site }}" --scripted-only
