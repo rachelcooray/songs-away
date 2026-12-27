@@ -4,6 +4,8 @@
 
 Meeting a friend usually means sharing your live location, and one of you always walks further. In Songs Away, each person has an agent that keeps their location to itself. The two agents agree on a café that's a short walk for both, your songs end as you arrive, and the café can have your coffee ready.
 
+**[Try it](https://songs-away.vercel.app)** · [Watch the demo](https://youtu.be/YUdDK1CeCbg) · [Visit the café](https://tinleaf-cafe.vercel.app)
+
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
 
 ## What it does
